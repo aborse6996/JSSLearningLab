@@ -1,0 +1,87 @@
+{
+  "templates": [
+    {
+      "name": "AboutPage",
+      "displayName": "About Page",
+      "fields": [
+        {
+          "name": "heading",
+          "type": "Single-Line Text"
+        },
+        {
+          "name": "entry",
+          "type": "Rich Text"
+        }
+      ]
+    },
+    {
+      "name": "ContactUs",
+      "displayName": "ContactUs Page",
+      "fields": [
+        {
+          "name": "contactushere",
+          "type": "Single-Line Text"
+        }
+      ]
+    },
+    {
+      "name": "ContentBlock",
+      "displayName": "Content Block",
+      "fields": [
+        {
+          "name": "heading",
+          "type": "Single-Line Text"
+        },
+        {
+          "name": "content",
+          "type": "Rich Text"
+        }
+      ]
+    }
+  ],
+  "placeholders": [
+    {
+      "name": "jss-main"
+    }
+  ],
+  "appName": "jss-learning-lab",
+  "language": "en",
+  "renderings": [
+    {
+      "name": "AboutPage",
+      "displayName": "About Page",
+      "allowedPlaceholders": [
+        "jss-main"
+      ],
+      "exposedPlaceholders": [],
+      "dataSourceTemplate": "AboutPage"
+    },
+    {
+      "name": "ContactUs",
+      "displayName": "ContactUs Page",
+      "allowedPlaceholders": [
+        "jss-main"
+      ],
+      "exposedPlaceholders": [],
+      "dataSourceTemplate": "ContactUs"
+    },
+    {
+      "name": "ContentBlock",
+      "displayName": "Content Block",
+      "allowedPlaceholders": [
+        "jss-main"
+      ],
+      "exposedPlaceholders": [],
+      "dataSourceTemplate": "ContentBlock"
+    }
+  ],
+  "wipeExisting": false,
+  "rootPlaceholders": [
+    "jss-main"
+  ],
+  "items": {
+    "routes": [],
+    "nonRoutes": []
+  },
+  "dictionary": []
+}
