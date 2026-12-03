@@ -16,7 +16,7 @@
     },
     {
       "name": "ContactUs",
-      "displayName": "ContactUs Page",
+      "displayName": "Contact Us",
       "fields": [
         {
           "name": "contactushere",
@@ -58,7 +58,7 @@
     },
     {
       "name": "ContactUs",
-      "displayName": "ContactUs Page",
+      "displayName": "Contact Us",
       "allowedPlaceholders": [
         "jss-main"
       ],
@@ -78,10 +78,5 @@
   "wipeExisting": false,
   "rootPlaceholders": [
     "jss-main"
-  ],
-  "items": {
-    "routes": [],
-    "nonRoutes": []
-  },
-  "dictionary": []
+  ]
 }

@@ -1,5 +1,3 @@
-import { CommonFieldTypes } from '@sitecore-jss/sitecore-jss-dev-tools';
-
 export default (manifest) => {
   manifest.addComponent({
     name: 'ContentBlock',
@@ -10,11 +8,11 @@ export default (manifest) => {
     fields: [
       {
         name: 'heading',
-        type: CommonFieldTypes.SingleLineText,
+        type: 'Single-Line Text',
       },
       {
         name: 'content',
-        type: CommonFieldTypes.RichText,
+        type: 'Rich Text',
       },
     ],
   });

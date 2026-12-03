@@ -1,6 +1,3 @@
-
-import { CommonFieldTypes } from '@sitecore-jss/sitecore-jss-dev-tools';
-
 export default (manifest) => {
   manifest.addComponent({
     name: 'AboutPage',
@@ -11,11 +8,11 @@ export default (manifest) => {
     fields: [
       {
         name: 'heading',
-        type: CommonFieldTypes.SingleLineText,
+        type: 'Single-Line Text',
       },
       {
         name: 'entry',
-        type: CommonFieldTypes.RichText,
+        type: 'Rich Text',
       },
     ],
   });

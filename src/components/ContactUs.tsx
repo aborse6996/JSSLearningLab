@@ -1,8 +1,12 @@
 import { Text, Field, withDatasourceCheck } from '@sitecore-jss/sitecore-jss-nextjs';
 import { ComponentProps } from 'lib/component-props';
 
+/**
+ * @sitecoreComponent
+ */
 type ContactUsProps = ComponentProps & {
   fields: {
+    /**@sitecoreType SingleLineText */
     contactushere: Field<string>;
   };
 };

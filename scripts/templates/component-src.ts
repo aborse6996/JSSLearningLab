@@ -7,8 +7,12 @@ function generateComponentSrc(componentName: string): string {
   return `import { Text, Field, withDatasourceCheck } from '@sitecore-jss/sitecore-jss-nextjs';
 import { ComponentProps } from 'lib/component-props';
 
+/**
+ * @sitecoreComponent
+ */
 type ${componentName}Props = ComponentProps & {
   fields: {
+    /** @sitecoreType SingleLineText */
     heading: Field<string>;
   };
 };

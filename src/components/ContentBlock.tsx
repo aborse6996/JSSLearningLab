@@ -1,9 +1,15 @@
 import { Text, RichText, Field, withDatasourceCheck } from '@sitecore-jss/sitecore-jss-nextjs';
 import { ComponentProps } from 'lib/component-props';
 
+/**
+ * @sitecoreComponent
+ */
 type ContentBlockProps = ComponentProps & {
   fields: {
+    /** @sitecoreType SingleLineText */
     heading: Field<string>;
+
+    /** @sitecoreType RichText */
     content: Field<string>;
   };
 };
