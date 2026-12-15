@@ -21,7 +21,13 @@ class ComponentsPlugin implements ComponentBuilderPlugin {
      * const componentsPath = 'src/extra';
      * config.components = getComponentList(componentsPath);
      */
-    config.components = [];
+    config.components = [
+      {
+        path: 'src/forms/BasicForm',
+        moduleName: 'BasicForm',
+        componentName: 'Form',
+      },
+    ];
 
     return config;
   }

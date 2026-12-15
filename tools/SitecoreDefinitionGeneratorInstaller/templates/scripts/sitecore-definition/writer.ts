@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as prettier from 'prettier';
 
-export interface SitecoreDefinitionWriterOPtions {
+export interface SitecoreDefinitionWriterOptions {
   componentName: string;
   source: string;
   definitionsDirectory?: string;
@@ -11,7 +11,7 @@ export interface SitecoreDefinitionWriterOPtions {
 /**
  * Writes a generated Sitecore definition to disk.
  */
-export function writeSitecoreDefinition(options: SitecoreDefinitionWriterOPtions): string {
+export function writeSitecoreDefinition(options: SitecoreDefinitionWriterOptions): string {
   const {
     componentName,
     source,

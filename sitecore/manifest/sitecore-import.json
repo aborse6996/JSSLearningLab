@@ -37,6 +37,38 @@
           "type": "Rich Text"
         }
       ]
+    },
+    {
+      "name": "DocumentationArticle",
+      "displayName": "Documentation Article",
+      "fields": [
+        {
+          "name": "title",
+          "type": "Single-Line Text"
+        },
+        {
+          "name": "description",
+          "type": "Multi-Line Text"
+        },
+        {
+          "name": "content",
+          "type": "Rich Text"
+        }
+      ]
+    },
+    {
+      "name": "NewComponent",
+      "displayName": "New Component",
+      "fields": [
+        {
+          "name": "heading",
+          "type": "Single-Line Text"
+        },
+        {
+          "name": "content",
+          "type": "Rich Text"
+        }
+      ]
     }
   ],
   "placeholders": [
@@ -73,10 +105,33 @@
       ],
       "exposedPlaceholders": [],
       "dataSourceTemplate": "ContentBlock"
+    },
+    {
+      "name": "DocumentationArticle",
+      "displayName": "Documentation Article",
+      "allowedPlaceholders": [
+        "jss-main"
+      ],
+      "exposedPlaceholders": [],
+      "dataSourceTemplate": "DocumentationArticle"
+    },
+    {
+      "name": "NewComponent",
+      "displayName": "New Component",
+      "allowedPlaceholders": [
+        "jss-main"
+      ],
+      "exposedPlaceholders": [],
+      "dataSourceTemplate": "NewComponent"
     }
   ],
   "wipeExisting": false,
   "rootPlaceholders": [
     "jss-main"
-  ]
+  ],
+  "items": {
+    "routes": [],
+    "nonRoutes": []
+  },
+  "dictionary": []
 }

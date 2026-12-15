@@ -56,6 +56,11 @@ const nextConfig = {
         source: '/sitecore/api/:path*',
         destination: `${jssConfig.sitecoreApiHost}/sitecore/api/:path*`,
       },
+      // Sitecore Forms API
+      {
+        source: '/api/jss/:path*',
+        destination: `${jssConfig.sitecoreApiHost}/api/jss/:path*`,
+      },
       // media items
       {
         source: '/-/:path*',

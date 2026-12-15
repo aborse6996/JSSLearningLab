@@ -28,9 +28,12 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
+    "@sitecore-jss/sitecore-jss-forms": "22.0.0",
     "@sitecore-jss/sitecore-jss-nextjs": "~22.0.0",
+    "@sitecore-jss/sitecore-jss-react-forms": "22.0.0",
     "graphql": "~15.8.0",
     "graphql-tag": "^2.12.6",
+    "motion": "^15.0.1",
     "next": "^14.1.0",
     "next-localization": "^0.12.0",
     "react": "^18.2.0",
@@ -90,6 +93,7 @@
     "start:watch-components": "ts-node --project tsconfig.scripts.json scripts/generate-component-builder/index.ts --watch",
     "install-pre-push-hook": "ts-node --project tsconfig.scripts.json ./scripts/install-pre-push-hook.ts",
     "generate:sitecore-definitions": "ts-node --project tsconfig.scripts.json scripts/generate-sitecore-definitions.ts",
-    "generate:sitecore-manifest": "npm run generate:sitecore-definitions && jss manifest"
+    "generate:sitecore-manifest": "npm run generate:sitecore-definitions && jss manifest",
+    "jss:deploy": "npx jss deploy items --includeContent --includeDictionary"
   }
 }

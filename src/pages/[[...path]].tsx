@@ -13,11 +13,14 @@ import { SitecorePageProps } from 'lib/page-props';
 import { sitecorePagePropsFactory } from 'lib/page-props-factory';
 import { componentBuilder } from 'temp/componentBuilder';
 
+import { getDocumentationNavigation } from '../features/documentation/documentation-navigation';
+
 const SitecorePage = ({
   notFound,
   componentProps,
   layoutData,
   headLinks,
+  documentationNavigation,
 }: SitecorePageProps): JSX.Element => {
   useEffect(() => {
     // Since Sitecore editors do not support Fast Refresh, need to refresh editor chromes after Fast Refresh finished
@@ -46,7 +49,11 @@ const SitecorePage = ({
         {isComponentRendering ? (
           <EditingComponentPlaceholder rendering={layoutData.sitecore.route} />
         ) : (
-          <Layout layoutData={layoutData} headLinks={headLinks} />
+          <Layout
+            layoutData={layoutData}
+            headLinks={headLinks}
+            documentationNavigation={documentationNavigation}
+          />
         )}
       </SitecoreContext>
     </ComponentPropsContext>
@@ -57,9 +64,34 @@ const SitecorePage = ({
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const props = await sitecorePagePropsFactory.create(context);
 
+  const routeSegments = context.params?.path;
+
+  const routePath = Array.isArray(routeSegments)
+    ? `/${routeSegments.join('/')}`
+    : typeof routeSegments === 'string'
+    ? `/${routeSegments}`
+    : '/';
+
+  const currentPath = routePath.replace(/\/$/, '').toLowerCase() || '/';
+
+  const isDocumentationPage =
+    currentPath === '/documentation' || currentPath.startsWith('/documentation/');
+
+  if (isDocumentationPage) {
+    try {
+      const navigation = await getDocumentationNavigation(props.locale);
+
+      props.documentationNavigation = navigation;
+    } catch (error) {
+      console.error('[Documentation Navigation] Fetch failed:', error);
+
+      props.documentationNavigation = [];
+    }
+  }
+
   return {
     props,
-    notFound: props.notFound, // Returns custom 404 page with a status code of 404 when true
+    notFound: props.notFound,
   };
 };
 

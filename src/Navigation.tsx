@@ -7,7 +7,7 @@ const publicUrl = config.publicUrl;
 const Navigation = (): JSX.Element => (
   <div>
     <nav>
-      <ul>
+      <ul className='flex'>
         <li>
           <a href="https://sitecore.com">
             <img src={`${publicUrl}/sc_logo.svg`} alt="Sitecore" />
