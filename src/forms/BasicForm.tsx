@@ -60,6 +60,9 @@ interface BasicFormProps {
 }
 
 const BasicForm = ({ fields, router }: BasicFormProps): JSX.Element => {
+  console.log('Form Metadata:', fields.metadata);
+
+  console.log('Form Elements:', JSON.stringify(fields.fields, null, 2));
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const [isSubmitted, setIsSubmitted] = React.useState(false);
