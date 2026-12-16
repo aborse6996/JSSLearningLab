@@ -3691,3 +3691,471 @@ The `cssClassSettings` object contains the following properties:
   the supplied JSON.
 - The element's field type is identified by
   `{6293530F-36A1-4CA6-A2E6-C59C9343F096}`.
+
+### 2.4 Structure Elements
+
+#### 2.4.1 Section
+
+##### Description
+
+The Section element is used to group related form elements into
+logical sections.
+
+It helps organize the form layout by allowing multiple form elements
+to be placed inside a single section.
+
+Unlike regular input elements, a Section does not collect values
+directly from visitors.
+
+A Section can contain other form elements, which are represented
+as nested objects inside its `fields` property.
+
+##### JSON Structure
+
+The Section element has the following structure when it contains
+child elements:
+
+```json
+{
+  "fields": [
+    {
+      "indexField": {
+        "name": "fxb.FORM_ID.Fields.Index",
+        "id": "GENERATED_HTML_ID",
+        "value": "CHILD_FIELD_ID"
+      },
+      "fieldIdField": {
+        "name": "fxb.FORM_ID.Fields[CHILD_FIELD_ID].ItemId",
+        "id": "GENERATED_HTML_ID",
+        "value": "CHILD_FIELD_ID"
+      },
+      "valueField": {
+        "name": "fxb.FORM_ID.Fields[CHILD_FIELD_ID].Value",
+        "id": "GENERATED_HTML_ID",
+        "value": null
+      },
+      "model": {
+        "minLength": 0,
+        "maxLength": 255,
+        "placeholderText": "",
+        "value": "",
+        "validationDataModels": [],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": false,
+        "allowSave": true,
+        "title": "Label",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "CONDITION_FIELD_KEY",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": "",
+        "itemId": "CHILD_FIELD_ID",
+        "name": "Single-Line Text(2)",
+        "templateId": "{0908030B-4564-42EA-A6FA-C7A5A2D921A8}",
+        "fieldTypeItemId": "{4EE89EA7-CEFE-4C8E-8532-467EF64591FC}"
+      }
+    },
+    {
+      "indexField": {
+        "name": "fxb.FORM_ID.Fields.Index",
+        "id": "GENERATED_HTML_ID",
+        "value": "CHILD_FIELD_ID"
+      },
+      "fieldIdField": {
+        "name": "fxb.FORM_ID.Fields[CHILD_FIELD_ID].ItemId",
+        "id": "GENERATED_HTML_ID",
+        "value": "CHILD_FIELD_ID"
+      },
+      "valueField": {
+        "name": "fxb.FORM_ID.Fields[CHILD_FIELD_ID].Value",
+        "id": "GENERATED_HTML_ID",
+        "value": null
+      },
+      "model": {
+        "min": null,
+        "max": null,
+        "step": null,
+        "value": null,
+        "validationDataModels": [],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": false,
+        "allowSave": true,
+        "title": "Label",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "CONDITION_FIELD_KEY",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": "",
+        "itemId": "CHILD_FIELD_ID",
+        "name": "Number(2)",
+        "templateId": "{E8D5A5A3-6430-4701-BAAD-1DB1947616CC}",
+        "fieldTypeItemId": "{5B153FC0-FC3F-474F-8CB8-233FB1BEF292}"
+      }
+    }
+  ],
+  "model": {
+    "conditionSettings": {
+      "fieldKey": "CONDITION_FIELD_KEY",
+      "fieldConditions": []
+    },
+    "cssClassSettings": {
+      "manualCssClasses": "",
+      "cssClassOptions": [],
+      "cssClass": ""
+    },
+    "cssClass": "",
+    "itemId": "SECTION_ITEM_ID",
+    "name": "Section",
+    "templateId": "{8CDDB194-F456-4A75-89B7-346F8F39F95C}",
+    "fieldTypeItemId": "{447AA745-6D29-4B65-A5A3-8173AA8AF548}"
+  }
+}
+```
+
+##### Top-Level Properties
+
+| Property | Data Type | Description                                                                                                                |
+| -------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `fields` | array     | Contains the form elements placed inside the Section. This property was present when the Section contained child elements. |
+| `model`  | object    | Contains the Section configuration, conditional settings, styling settings and Sitecore identifiers.                       |
+
+##### Fields Array
+
+The `fields` property contains an array of elements placed inside
+the Section.
+
+Each element in the array represents a child form element and
+contains its own data structure.
+
+The structure of each child element depends on its element type.
+
+The observed Section contained two child elements:
+
+- Single-line Text
+- Number
+
+Each of these child elements contained the following properties:
+
+| Property       | Data Type | Description                                                                 |
+| -------------- | --------- | --------------------------------------------------------------------------- |
+| `indexField`   | object    | Contains the position-related identifier of the child element.              |
+| `fieldIdField` | object    | Contains the Sitecore item identifier of the child element.                 |
+| `valueField`   | object    | Contains the child element's submitted value and corresponding identifiers. |
+| `model`        | object    | Contains the configuration and Sitecore identifiers of the child element.   |
+
+The child elements retain their respective element-specific
+model configurations.
+
+For example, the Single-line Text child contains text configuration
+properties, whereas the Number child contains numerical configuration
+properties such as `min`, `max` and `step`.
+
+##### Model Properties
+
+The Section's `model` object contains the following properties:
+
+| Property            | Data Type | Description                                                        |
+| ------------------- | --------- | ------------------------------------------------------------------ |
+| `conditionSettings` | object    | Contains conditional configuration associated with the Section.    |
+| `cssClassSettings`  | object    | Contains available and manually configured CSS class settings.     |
+| `cssClass`          | string    | Contains the CSS class associated with the Section.                |
+| `itemId`            | string    | Unique Sitecore item identifier of the Section.                    |
+| `name`              | string    | Internal name of the element in Sitecore.                          |
+| `templateId`        | string    | Identifier of the Sitecore template used by the element.           |
+| `fieldTypeItemId`   | string    | Identifier of the Sitecore field type represented by this element. |
+
+##### Condition Settings
+
+The `conditionSettings` object contains the following properties:
+
+| Property          | Data Type | Description                                                                      |
+| ----------------- | --------- | -------------------------------------------------------------------------------- |
+| `fieldKey`        | string    | Identifier associated with the Section's conditional configuration.              |
+| `fieldConditions` | array     | Contains the conditions configured for the Section. The observed array is empty. |
+
+##### CSS Class Settings
+
+The `cssClassSettings` object contains the following properties:
+
+| Property           | Data Type | Description                              |
+| ------------------ | --------- | ---------------------------------------- |
+| `manualCssClasses` | string    | Contains manually specified CSS classes. |
+| `cssClassOptions`  | array     | Contains available CSS class options.    |
+| `cssClass`         | string    | Contains the selected CSS class.         |
+
+##### Structure Notes
+
+- The Section contains a `model` object.
+- When the Section contains child elements, the returned object
+  also includes a `fields` array.
+- In the observed empty Section, the `fields` property was absent.
+- The `fields` array contains the child elements nested inside the Section.
+- Each child element retains its own element-specific data structure.
+- The observed child elements were Single-line Text and Number.
+- The child elements contained `indexField`, `fieldIdField`,
+  `valueField` and `model`.
+- The Section itself does not contain these three input-related
+  properties.
+- The Section's own model contains conditional and CSS class settings.
+- The element's field type is identified by
+  `{447AA745-6D29-4B65-A5A3-8173AA8AF548}`.
+
+#### 2.4.3 Submit Button
+
+##### Description
+
+The Submit Button element is used to submit forms, navigate between
+form pages and execute configured submit actions.
+
+It supports three navigation steps:
+
+- Submit: Submits the form.
+- Next: Moves the visitor to the next page.
+- Previous: Moves the visitor to the previous page.
+
+Multiple submit actions can be assigned to a single Submit Button.
+These actions determine what operations are performed when the button
+is clicked.
+
+##### JSON Structure
+
+The Submit Button element has the following structure in the data
+received from Sitecore:
+
+```json
+{
+  "navigationButtonsField": {
+    "name": "fxb.FORM_ID.NavigationButtons",
+    "id": null,
+    "value": "BUTTON_ITEM_ID"
+  },
+  "navigationStepField": {
+    "name": "fxb.FORM_ID.BUTTON_ITEM_ID",
+    "id": null,
+    "value": "0"
+  },
+  "buttonField": {
+    "name": "fxb.FORM_ID.BUTTON_ITEM_ID",
+    "id": "GENERATED_HTML_ID",
+    "value": "Submit Button"
+  },
+  "model": {
+    "navigationStep": 0,
+    "submitActions": [
+      {
+        "itemId": "{3EDA7BDE-B100-49E7-AE66-C65920BF28CB}",
+        "name": "Save Data",
+        "submitActionId": "{0C61EAB3-A61E-47B8-AE0B-B6EBA0D6EB1B}",
+        "parameters": "",
+        "description": ""
+      }
+    ],
+    "title": "Text",
+    "labelCssClass": "",
+    "labelCssClassSettings": {
+      "manualCssClasses": "",
+      "cssClassOptions": [],
+      "cssClass": ""
+    },
+    "conditionSettings": {
+      "fieldKey": "CONDITION_FIELD_KEY",
+      "fieldConditions": []
+    },
+    "cssClassSettings": {
+      "manualCssClasses": "",
+      "cssClassOptions": [],
+      "cssClass": ""
+    },
+    "cssClass": "",
+    "itemId": "BUTTON_ITEM_ID",
+    "name": "Submit Button",
+    "templateId": "{94A46D66-B1B8-405D-AAE4-7B5A9CD61C5E}",
+    "fieldTypeItemId": "{7CE25CAB-EF3A-4F73-AB13-D33BDC1E4EE2}"
+  }
+}
+```
+
+##### Top-Level Properties
+
+| Property                 | Data Type | Description                                                                                       |
+| ------------------------ | --------- | ------------------------------------------------------------------------------------------------- |
+| `navigationButtonsField` | object    | Contains the form field information used to identify the navigation button.                       |
+| `navigationStepField`    | object    | Contains the field information representing the button's navigation step.                         |
+| `buttonField`            | object    | Contains the button's generated HTML identifier and its displayed value.                          |
+| `model`                  | object    | Contains the navigation configuration, submit actions, styling settings and Sitecore identifiers. |
+
+##### Navigation Buttons Field
+
+The `navigationButtonsField` object contains the following properties:
+
+| Property | Data Type | Description                                                              |
+| -------- | --------- | ------------------------------------------------------------------------ |
+| `name`   | string    | Generated form field name identifying the navigation buttons collection. |
+| `id`     | null      | The observed value is `null`.                                            |
+| `value`  | string    | Identifier of the Submit Button element.                                 |
+
+##### Navigation Step Field
+
+The `navigationStepField` object contains the following properties:
+
+| Property | Data Type | Description                                                                   |
+| -------- | --------- | ----------------------------------------------------------------------------- |
+| `name`   | string    | Generated form field name associated with the button's navigation step.       |
+| `id`     | null      | The observed value is `null`.                                                 |
+| `value`  | string    | Numeric navigation step represented as a string. The observed value is `"0"`. |
+
+##### Navigation Step Values
+
+The `navigationStep` property determines the navigation behaviour
+associated with the Submit Button.
+
+The following values have been observed:
+
+| Navigation Step | `navigationStepField.value` | `model.navigationStep` |
+| --------------- | --------------------------- | ---------------------- |
+| Submit          | `"0"`                       | `0`                    |
+| Next            | `"1"`                       | `1`                    |
+| Previous        | Not yet inspected           | Not yet inspected      |
+
+The navigation step is represented as a string in
+`navigationStepField.value` and as a number in
+`model.navigationStep`.
+
+##### Button Field
+
+The `buttonField` object contains the following properties:
+
+| Property | Data Type | Description                                           |
+| -------- | --------- | ----------------------------------------------------- |
+| `name`   | string    | Generated form field name associated with the button. |
+| `id`     | string    | Generated HTML identifier for the button.             |
+| `value`  | string    | Button label. The observed value is `Submit Button`.  |
+
+##### Model Properties
+
+| Property                | Data Type | Description                                                                           |
+| ----------------------- | --------- | ------------------------------------------------------------------------------------- |
+| `navigationStep`        | number    | Numeric value representing the configured navigation step. The observed value is `0`. |
+| `submitActions`         | array     | Contains the submit actions configured for the button.                                |
+| `title`                 | string    | Contains the title associated with the button model. The observed value is `Text`.    |
+| `labelCssClass`         | string    | CSS class associated with the button label.                                           |
+| `labelCssClassSettings` | object    | Contains additional button label CSS class configuration.                             |
+| `conditionSettings`     | object    | Contains conditional configuration for the button.                                    |
+| `cssClassSettings`      | object    | Contains additional CSS class configuration.                                          |
+| `cssClass`              | string    | CSS class associated with the button.                                                 |
+| `itemId`                | string    | Unique Sitecore item identifier of the button.                                        |
+| `name`                  | string    | Internal name of the element in Sitecore.                                             |
+| `templateId`            | string    | Identifier of the Sitecore template used by the element.                              |
+| `fieldTypeItemId`       | string    | Identifier of the Sitecore field type represented by this element.                    |
+
+##### Submit Actions Array
+
+The `submitActions` property contains an array of actions configured
+for the Submit Button.
+
+Each action represents an operation that Sitecore executes when
+the button is clicked.
+
+Each submit action contains the following properties:
+
+| Property         | Data Type | Description                                                          |
+| ---------------- | --------- | -------------------------------------------------------------------- |
+| `itemId`         | string    | Sitecore item identifier included with the configured submit action. |
+| `name`           | string    | Name of the submit action.                                           |
+| `submitActionId` | string    | Identifier associated with the submit action definition.             |
+| `parameters`     | string    | Contains additional configuration parameters for the submit action.  |
+| `description`    | string    | Description associated with the submit action.                       |
+
+###### Save Data Action
+
+The observed Submit Button contains one configured submit action:
+
+| Property      | Value        |
+| ------------- | ------------ |
+| `name`        | `Save Data`  |
+| `parameters`  | Empty string |
+| `description` | Empty string |
+
+The Save Data action saves the submitted form data to the Sitecore
+Forms database.
+
+##### Label CSS Class Settings
+
+The `labelCssClassSettings` object contains the following properties:
+
+| Property           | Data Type | Description                                                   |
+| ------------------ | --------- | ------------------------------------------------------------- |
+| `manualCssClasses` | string    | Contains manually specified CSS classes for the button label. |
+| `cssClassOptions`  | array     | Contains available CSS class options.                         |
+| `cssClass`         | string    | Contains the selected CSS class.                              |
+
+##### Condition Settings
+
+The `conditionSettings` object contains the following properties:
+
+| Property          | Data Type | Description                                                                     |
+| ----------------- | --------- | ------------------------------------------------------------------------------- |
+| `fieldKey`        | string    | Identifier associated with the button's conditional configuration.              |
+| `fieldConditions` | array     | Contains the conditions configured for the button. The observed array is empty. |
+
+##### CSS Class Settings
+
+The `cssClassSettings` object contains the following properties:
+
+| Property           | Data Type | Description                              |
+| ------------------ | --------- | ---------------------------------------- |
+| `manualCssClasses` | string    | Contains manually specified CSS classes. |
+| `cssClassOptions`  | array     | Contains available CSS class options.    |
+| `cssClass`         | string    | Contains the selected CSS class.         |
+
+##### Structure Notes
+
+- The Submit Button contains four top-level properties:
+  `navigationButtonsField`, `navigationStepField`, `buttonField`
+  and `model`.
+- It does not contain `indexField`, `fieldIdField` or `valueField`.
+- The `navigationButtonsField.value` contains the button's item identifier.
+- The `navigationStepField.value` is represented as a string.
+- The `model.navigationStep` is represented as a number.
+- Both navigation-related properties contain the observed value `0`.
+- The `buttonField.value` contains the observed button label
+  `Submit Button`.
+- The `model.title` has the observed value `Text`.
+- The `submitActions` property is an array and can contain multiple
+  configured submit actions.
+- The observed submit action is Save Data.
+- The order of multiple submit actions is important because certain
+  actions, such as redirects, can prevent subsequent actions from
+  executing.
+- The element's field type is identified by
+  `{7CE25CAB-EF3A-4F73-AB13-D33BDC1E4EE2}`.
