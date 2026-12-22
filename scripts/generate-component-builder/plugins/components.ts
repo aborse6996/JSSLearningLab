@@ -23,8 +23,8 @@ class ComponentsPlugin implements ComponentBuilderPlugin {
      */
     config.components = [
       {
-        path: 'src/forms/BasicForm',
-        moduleName: 'BasicForm',
+        path: 'src/forms/SitecoreForm',
+        moduleName: 'SitecoreForm',
         componentName: 'Form',
       },
     ];

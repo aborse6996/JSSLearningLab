@@ -94,6 +94,7 @@
     "install-pre-push-hook": "ts-node --project tsconfig.scripts.json ./scripts/install-pre-push-hook.ts",
     "generate:sitecore-definitions": "ts-node --project tsconfig.scripts.json scripts/generate-sitecore-definitions.ts",
     "generate:sitecore-manifest": "npm run generate:sitecore-definitions && jss manifest",
-    "jss:deploy": "npx jss deploy items --includeContent --includeDictionary"
+    "jss:deploy": "npx jss deploy items --includeContent --includeDictionary",
+    "generate:form": "ts-node --project tsconfig.scripts.json scripts/sitecore-forms-generator/generate-form-component.ts"
   }
 }

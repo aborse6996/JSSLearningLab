@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "form": {
+    "itemId": "d5503a4d-31f2-498d-a6c4-04d09ac9dc6c",
+    "name": "Basic Details Form",
+    "templateId": "{6ABEE1F2-4AB4-47F0-AD8B-BDB36F37F64C}",
+    "fieldTypeItemId": "{3A4DF9C0-7C82-4415-90C3-25440257756D}",
+    "metadata": {
+      "isAjax": true,
+      "isTrackingEnabled": true,
+      "isRobotDetectionAvailable": true,
+      "isRobotDetectionEnabled": true,
+      "isTemplate": false,
+      "title": "",
+      "cssClass": "",
+      "cssClassSettings": {
+        "manualCssClasses": "",
+        "cssClassOptions": [],
+        "cssClass": ""
+      },
+      "thumbnail": "{6590E671-6D5E-449C-A85D-9D4BA36DC56B}",
+      "scripts": [
+        "jquery-3.4.1.min.js",
+        "jquery.validate.min.js",
+        "jquery.validate.unobtrusive.min.js",
+        "jquery.unobtrusive-ajax.min.js",
+        "form.init.js",
+        "form.validate.js",
+        "form.tracking.js",
+        "form.conditions.js"
+      ],
+      "styles": []
+    }
+  },
+  "elements": [
+    {
+      "itemId": "969b1d5a-77da-46c1-9a7c-025989ca0575",
+      "name": "FullName",
+      "templateId": "{0908030B-4564-42EA-A6FA-C7A5A2D921A8}",
+      "fieldTypeItemId": "{4EE89EA7-CEFE-4C8E-8532-467EF64591FC}",
+      "model": {
+        "minLength": 0,
+        "maxLength": 255,
+        "placeholderText": "",
+        "validationDataModels": [],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": true,
+        "allowSave": true,
+        "title": "Full Name",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "405386E48ED74D0C8F39FC1C8F8966C3",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": ""
+      }
+    },
+    {
+      "itemId": "e9a5b9a4-e5c5-4ece-973f-0f23af0ae484",
+      "name": "EmailAddress",
+      "templateId": "{886ADEC1-ABF8-40E1-9926-D9189C4E8E1B}",
+      "fieldTypeItemId": "{04C39CAC-8976-4910-BE0D-879ED3368429}",
+      "model": {
+        "minLength": 0,
+        "maxLength": 255,
+        "placeholderText": "",
+        "validationDataModels": [
+          {
+            "itemId": "{9BAE3E9A-D89F-4F93-9577-68B5E9D44A38}",
+            "name": "Email Validator",
+            "displayName": "Email Validator",
+            "modelType": "Sitecore.ExperienceForms.Mvc.Models.Validation.RegularExpressionValidation,Sitecore.ExperienceForms.Mvc",
+            "message": "{0} contains an invalid email address.",
+            "parameters": "{\"regularExpression\":\"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,17}$\"}"
+          }
+        ],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": true,
+        "allowSave": true,
+        "title": "Email Address",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "84D8D510DA2F41BF8FF34358A401EE35",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": ""
+      }
+    },
+    {
+      "itemId": "0e9268db-8c1b-498f-bbe7-1d7ad340e1c6",
+      "name": "Telephone",
+      "templateId": "{0908030B-4564-42EA-A6FA-C7A5A2D921A8}",
+      "fieldTypeItemId": "{DF74F55B-47E6-4D1C-92F8-B0D46A7B2704}",
+      "model": {
+        "minLength": 0,
+        "maxLength": 255,
+        "placeholderText": "",
+        "validationDataModels": [],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": false,
+        "allowSave": true,
+        "title": "Phone Number",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "18E2B324AC6E41388EF23876D6D69C45",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": ""
+      }
+    },
+    {
+      "itemId": "38ea78c1-79b3-4d2b-bce5-7e4971d2b6ba",
+      "name": "Message",
+      "templateId": "{D8386D04-C1E3-4CD3-9227-9E9F86EF3C88}",
+      "fieldTypeItemId": "{A296A1C1-0DA0-4493-A92E-B8191F43AEC6}",
+      "model": {
+        "rows": 4,
+        "minLength": 0,
+        "maxLength": 512,
+        "placeholderText": "",
+        "validationDataModels": [],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": false,
+        "allowSave": true,
+        "title": "Message",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "09FCCC07AFDD485E9B1F8A385D2777C9",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": ""
+      }
+    },
+    {
+      "itemId": "54fcd899-a1e7-4791-9854-dbf141378d72",
+      "name": "Submit",
+      "templateId": "{94A46D66-B1B8-405D-AAE4-7B5A9CD61C5E}",
+      "fieldTypeItemId": "{7CE25CAB-EF3A-4F73-AB13-D33BDC1E4EE2}",
+      "model": {
+        "navigationStep": 0,
+        "submitActions": [
+          {
+            "itemId": "{D316857D-C3C5-4371-A629-6A5D5F07D967}",
+            "name": "Save Data",
+            "submitActionId": "{0C61EAB3-A61E-47B8-AE0B-B6EBA0D6EB1B}",
+            "parameters": "",
+            "description": ""
+          }
+        ],
+        "title": "Submit",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "7ED8FD9E50754F54A456601D4EABD6AD",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": ""
+      },
+      "properties": {
+        "navigationButtonsField": {
+          "name": "fxb.def44308-870a-484a-b67f-1fe7de11c45e.NavigationButtons",
+          "id": null,
+          "value": "54fcd899-a1e7-4791-9854-dbf141378d72"
+        },
+        "navigationStepField": {
+          "name": "fxb.def44308-870a-484a-b67f-1fe7de11c45e.54fcd899-a1e7-4791-9854-dbf141378d72",
+          "id": null,
+          "value": "0"
+        },
+        "buttonField": {
+          "name": "fxb.def44308-870a-484a-b67f-1fe7de11c45e.54fcd899-a1e7-4791-9854-dbf141378d72",
+          "id": "fxb_def44308-870a-484a-b67f-1fe7de11c45e_54fcd899-a1e7-4791-9854-dbf141378d72",
+          "value": "Submit"
+        }
+      }
+    }
+  ]
+}
