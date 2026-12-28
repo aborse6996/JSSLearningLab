@@ -6,8 +6,21 @@ export const CHECKBOX_FIELD_TYPE = '{4DA85E8A-3B48-4BC6-9565-8C1F5F36DD1B}';
 /**
  * Generates the JSX for a Sitecore Checkbox element.
  */
-export const generateCheckbox = (element: SitecoreFormElementSnapshot): string => {
+export const generateCheckbox = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+const inputValueAttributes =
+  stateManagementSetting === 'enabled'
+    ? `checked={Boolean(formValues[${fieldItemId}] ?? field.model.value ?? false)}
+        onChange={(event) =>
+          updateFormValue(${fieldItemId}, event.target.checked)
+        }`
+    : `defaultChecked={Boolean(field.model.value ?? false)}`;
 
   return `{(() => {
   ${fieldLookup}
@@ -19,7 +32,7 @@ export const generateCheckbox = (element: SitecoreFormElementSnapshot): string =
         id={field.valueField?.id}
         name={field.valueField?.name}
         className=""
-        defaultChecked={field.model.value ?? false}
+        ${inputValueAttributes}
         value="true"
         required={field.model.required}
       />

@@ -6,8 +6,21 @@ export const MULTILINE_TEXT_FIELD_TYPE = '{A296A1C1-0DA0-4493-A92E-B8191F43AEC6}
 /**
  * Generates the JSX for a Sitecore Multiple-Line Text element.
  */
-export const generateMultilineTextField = (element: SitecoreFormElementSnapshot): string => {
+export const generateMultilineTextField = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+const inputValueAttributes =
+  stateManagementSetting === 'enabled'
+    ? `value={String(formValues[${fieldItemId}] ?? field.model.value ?? '')}
+        onChange={(event) =>
+          updateFormValue(${fieldItemId}, event.target.value)
+        }`
+    : `defaultValue={field.model.value ?? ''}`;
 
   return `{(() => {
   ${fieldLookup}
@@ -30,7 +43,7 @@ export const generateMultilineTextField = (element: SitecoreFormElementSnapshot)
       <textarea
         id={field.valueField?.id}
         name={field.valueField?.name}
-        defaultValue={field.model.value ?? ''}
+        ${inputValueAttributes}
         placeholder={field.model.placeholderText ?? ''}
         required={field.model.required}
         rows={field.model.rows ?? 4}

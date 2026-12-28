@@ -6,8 +6,30 @@ export const PASSWORD_CONFIRMATION_FIELD_TYPE = '{6293530F-36A1-4CA6-A2E6-C59C93
 /**
  * Generates the JSX for a Sitecore Password Confirmation element.
  */
-export const generatePasswordConfirmation = (element: SitecoreFormElementSnapshot): string => {
+export const generatePasswordConfirmation = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+  const confirmPasswordFieldItemId = JSON.stringify(`${element.itemId}:confirmPassword`);
+
+  const inputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `value={String(formValues[${fieldItemId}] ?? '')}
+        onChange={(event) =>
+          updateFormValue(${fieldItemId}, event.target.value)
+        }`
+      : '';
+
+  const confirmInputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `value={String(formValues[${confirmPasswordFieldItemId}] ?? field.model.confirmPassword ?? '')}
+        onChange={(event) =>
+          updateFormValue(${confirmPasswordFieldItemId}, event.target.value)
+        }`
+      : '';
 
   return `{(() => {
   ${fieldLookup}
@@ -35,6 +57,7 @@ export const generatePasswordConfirmation = (element: SitecoreFormElementSnapsho
         id={field.valueField?.id}
         name={field.valueField?.name}
         type="password"
+        ${inputValueAttributes}
         placeholder={field.model.placeholderText}
         minLength={field.model.minLength}
         maxLength={field.model.maxLength > 0 ? field.model.maxLength : undefined}
@@ -56,6 +79,7 @@ export const generatePasswordConfirmation = (element: SitecoreFormElementSnapsho
         id={confirmPasswordId}
         name={confirmPasswordName}
         type="password"
+        ${confirmInputValueAttributes}
         placeholder={field.model.confirmPasswordPlaceholder}
         minLength={field.model.minLength}
         maxLength={field.model.maxLength > 0 ? field.model.maxLength : undefined}

@@ -6,8 +6,28 @@ export const DROPDOWN_LIST_FIELD_TYPE = '{E0CFADEE-1AC0-471D-A820-2E70D1547B4B}'
 /**
  * Generates the JSX for a Sitecore Dropdown List element.
  */
-export const generateDropdownList = (element: SitecoreFormElementSnapshot): string => {
+export const generateDropdownList = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+  const inputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `value={String(
+        formValues[${fieldItemId}] ??
+        field.model.items?.find((item: any) => item.selected)?.value ??
+        ''
+      )}
+        onChange={(event) =>
+          updateFormValue(${fieldItemId}, event.target.value)
+        }`
+      : '';
+
+  const optionSelectedAttribute =
+    stateManagementSetting === 'enabled' ? '' : 'selected={item.selected}';
 
   return `{(() => {
   ${fieldLookup}
@@ -25,6 +45,7 @@ export const generateDropdownList = (element: SitecoreFormElementSnapshot): stri
         id={field.valueField?.id}
         name={field.valueField?.name}
         className=""
+        ${inputValueAttributes}
         required={field.model.required}
         data-sc-tracking={field.model.isTrackingEnabled}
         data-sc-field-name={field.model.name}
@@ -38,7 +59,7 @@ export const generateDropdownList = (element: SitecoreFormElementSnapshot): stri
           <option
             key={item.itemId}
             value={item.value}
-            selected={item.selected}
+            ${optionSelectedAttribute}
           >
             {item.text}
           </option>

@@ -6,11 +6,35 @@ export const RADIO_BUTTON_LIST_FIELD_TYPE = '{EDBD38A8-1AE9-42EC-8CCD-F5B0E2998B
 /**
  * Generates the JSX for a Sitecore Radio Button List element.
  */
-export const generateRadioButtonList = (element: SitecoreFormElementSnapshot): string => {
+export const generateRadioButtonList = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+  const selectedValueDeclaration =
+    stateManagementSetting === 'enabled'
+      ? `const selectedValue = String(
+        formValues[${fieldItemId}] ??
+        field.model.items?.find((item: any) => item.selected)?.value ??
+        ''
+      );`
+      : '';
+
+  const inputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `checked={selectedValue === String(item.value)}
+        onChange={() =>
+          updateFormValue(${fieldItemId}, String(item.value))
+        }`
+      : 'defaultChecked={item.selected}';
 
   return `{(() => {
   ${fieldLookup}
+
+  ${selectedValueDeclaration}
 
   return (
     <div className="">
@@ -26,7 +50,7 @@ export const generateRadioButtonList = (element: SitecoreFormElementSnapshot): s
           <input
             type="radio"
             name={field.valueField?.name}
-            defaultChecked={item.selected}
+            ${inputValueAttributes}
             value={item.value}
             required={field.model.required}
             data-sc-tracking={field.model.isTrackingEnabled}

@@ -19,13 +19,18 @@ export interface ComponentWriterResult {
  */
 export const writeFormComponent = async (
   snapshot: SitecoreFormsSnapshot,
-  componentPath: string
+  componentPath: string,
+  stateManagementSetting: 'enabled' | 'disabled',
+  sourceOverride?: string
 ): Promise<ComponentWriterResult> => {
-  // Read the existing React component.
+  // Read the actual existing component.
   const originalSource = await readFile(componentPath, 'utf8');
 
+  // Use the replacement template when one was provided.
+  const sourceToGenerate = sourceOverride ?? originalSource;
+
   // Generate the updated component in memory.
-  const result = generateFormRendering(originalSource, snapshot);
+  const result = generateFormRendering(sourceToGenerate, snapshot, stateManagementSetting);
 
   //validate the generated TSX syntax before writing.
   const transpileResult = ts.transpileModule(result.source, {

@@ -6,8 +6,21 @@ export const DATE_FIELD_TYPE = '{38137D30-7B2A-47D5-BBD8-133252C01B28}';
 /**
  * Generates the JSX for a Sitecore Date element.
  */
-export const generateDate = (element: SitecoreFormElementSnapshot): string => {
+export const generateDate = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+  const inputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `value={String(formValues[${fieldItemId}] ?? formatDate(field.model.value) ?? '')}
+        onChange={(event) =>
+          updateFormValue(${fieldItemId}, event.target.value)
+        }`
+      : `defaultValue={formatDate(field.model.value)}`;
 
   return `{(() => {
   ${fieldLookup}
@@ -45,7 +58,7 @@ export const generateDate = (element: SitecoreFormElementSnapshot): string => {
         name={field.valueField?.name}
         min={formatDate(field.model.min)}
         max={formatDate(field.model.max)}
-        defaultValue={formatDate(field.model.value)}
+        ${inputValueAttributes}
         required={field.model.required}
         className=""
       />

@@ -6,8 +6,21 @@ export const SINGLE_LINE_TEXT_FIELD_TYPE = '{4EE89EA7-CEFE-4C8E-8532-467EF64591F
 /**
  * Generates the JSX for a Sitecore Single-line Text element.
  */
-export const generateSingleLineTextField = (element: SitecoreFormElementSnapshot): string => {
+export const generateSingleLineTextField = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+  const inputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `value={String(formValues[${fieldItemId}] ?? field.model.value ?? '')}
+        onChange={(event) =>
+          updateFormValue(${fieldItemId}, event.target.value)
+        }`
+      : `defaultValue={field.model.value ?? ''}`;
 
   return `{(() => {
   ${fieldLookup}
@@ -31,7 +44,7 @@ export const generateSingleLineTextField = (element: SitecoreFormElementSnapshot
         id={field.valueField?.id}
         name={field.valueField?.name}
         type="text"
-        defaultValue={field.model.value ?? ''}
+        ${inputValueAttributes}
         placeholder={field.model.placeholderText ?? ''}
         required={field.model.required}
         minLength={field.model.minLength}

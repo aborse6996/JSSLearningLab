@@ -9,8 +9,23 @@ export const FILE_UPLOAD_FIELD_TYPE = '{7E9A0903-A52C-4843-BBE1-5B26BD162BED}';
 /**
  * Generates JSX for a Sitecore File Upload element.
  */
-export const generateFileUpload = (element: SitecoreFormElementSnapshot): string => {
+export const generateFileUpload = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: 'enabled' | 'disabled'
+): string => {
   const fieldLookup = generateFieldLookup(element);
+
+  const fieldItemId = JSON.stringify(element.itemId);
+
+  const inputValueAttributes =
+    stateManagementSetting === 'enabled'
+      ? `onChange={(event) =>
+        updateFormValue(
+          ${fieldItemId},
+          Array.from(event.target.files ?? [])
+        )
+      }`
+      : '';
   return `{(() => {
   ${fieldLookup}
 
@@ -28,6 +43,7 @@ export const generateFileUpload = (element: SitecoreFormElementSnapshot): string
         name={field.valueField?.name}
         className=""
         type="file"
+        ${inputValueAttributes}
         multiple={field.model.isMultiple}
         required={field.model.required}
         data-sc-tracking={field.model.isTrackingEnabled}

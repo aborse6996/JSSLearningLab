@@ -1,5 +1,5 @@
 import { SitecoreFormElementSnapshot } from '../types/form-snapshot';
-import { ElementContentGenerator } from './component-merger';
+//import { ElementContentGenerator } from './component-merger';
 
 // Import individual element templates.
 import { TEXT_FIELD_TYPE, generateText } from './element-templates/basic/text';
@@ -60,10 +60,17 @@ import {
   generateSubmitButton,
 } from './element-templates/structure/submit-button';
 
+type StateManagementSetting = 'enabled' | 'disabled';
+
+type ElementTemplateGenerator = (
+  element: SitecoreFormElementSnapshot,
+  stateManagementSetting: StateManagementSetting
+) => string;
+
 /**
  * Maps Sitecore field type IDs to their corresponding JSX generators.
  */
-const ELEMENT_TEMPLATES: Record<string, (element: SitecoreFormElementSnapshot) => string> = {
+const ELEMENT_TEMPLATES: Record<string, ElementTemplateGenerator> = {
   [TEXT_FIELD_TYPE]: generateText,
   [EMAIL_FIELD_TYPE]: generateEmailField,
   [SINGLE_LINE_TEXT_FIELD_TYPE]: generateSingleLineTextField,
@@ -89,9 +96,10 @@ const ELEMENT_TEMPLATES: Record<string, (element: SitecoreFormElementSnapshot) =
  * This function generates only the element's inner JSX.
  * Element boundary markers are managed by the Component Merger.
  */
-export const generateElementContent: ElementContentGenerator = (
+export const generateElementContent = (
   element: SitecoreFormElementSnapshot,
-  _childrenContent: string
+  _childrenContent: string,
+  stateManagementSetting: StateManagementSetting = 'disabled'
 ): string => {
   const fieldType = element.fieldTypeItemId.toUpperCase();
 
@@ -103,5 +111,5 @@ export const generateElementContent: ElementContentGenerator = (
     );
   }
 
-  return templateGenerator(element);
+  return templateGenerator(element, stateManagementSetting);
 };
