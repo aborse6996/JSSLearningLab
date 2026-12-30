@@ -28,6 +28,7 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
+    "@adiborse/sitecore-forms-toolkit": "file:../sitecore-forms-toolkit",
     "@sitecore-jss/sitecore-jss-forms": "22.0.0",
     "@sitecore-jss/sitecore-jss-nextjs": "~22.0.0",
     "@sitecore-jss/sitecore-jss-react-forms": "22.0.0",

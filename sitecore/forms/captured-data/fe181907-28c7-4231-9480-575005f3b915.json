@@ -32,5 +32,42 @@
       "styles": []
     }
   },
-  "elements": []
+  "elements": [
+    {
+      "itemId": "2af9a486-0192-4f1a-84b3-c8db7f60ceac",
+      "name": "Single-Line Text",
+      "templateId": "{0908030B-4564-42EA-A6FA-C7A5A2D921A8}",
+      "fieldTypeItemId": "{4EE89EA7-CEFE-4C8E-8532-467EF64591FC}",
+      "model": {
+        "minLength": 0,
+        "maxLength": 255,
+        "placeholderText": "",
+        "validationDataModels": [],
+        "valueProviderSettings": {
+          "valueProviderItemId": "",
+          "parameters": ""
+        },
+        "isTrackingEnabled": true,
+        "required": false,
+        "allowSave": true,
+        "title": "Label",
+        "labelCssClass": "",
+        "labelCssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "conditionSettings": {
+          "fieldKey": "6B28C2BCEA78441093326865632276F9",
+          "fieldConditions": []
+        },
+        "cssClassSettings": {
+          "manualCssClasses": "",
+          "cssClassOptions": [],
+          "cssClass": ""
+        },
+        "cssClass": ""
+      }
+    }
+  ]
 }
